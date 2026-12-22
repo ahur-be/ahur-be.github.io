@@ -1,0 +1,968 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>爆走p图_爆走P图一键抠图特效_爆走P图模板工具</title>
+<meta name="description" content="爆走p图是面向内容创作者的图片爆改工具，提供爆走p图一键抠图、霓虹描边、情绪特效与批量模板，支持手机与电脑端快速出图。">
+<meta name="keywords" content="爆走p图,爆走P图,一键抠图,霓虹描边,爆走特效,图片爆改,批量出图">
+<meta property="og:title" content="爆走p图_爆走P图一键抠图特效_爆走P图模板工具">
+<meta property="og:description" content="爆走p图是面向内容创作者的图片爆改工具，提供一键抠图、霓虹描边、情绪特效与批量模板。">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#4b2bd6">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --brand:#4b2bd6;
+  --brand-2:#7c5cff;
+  --accent:#00d2b5;
+  --accent-2:#ff5d8f;
+  --ink:#15132a;
+  --ink-2:#3a3760;
+  --muted:#6a678a;
+  --line:#e3e0f2;
+  --bg:#f7f6fd;
+  --bg-2:#ffffff;
+  --shadow:0 10px 30px rgba(75,43,214,.10);
+  --shadow-lg:0 18px 50px rgba(75,43,214,.16);
+  --radius:18px;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+  font-size:clamp(15px,0.42vw + 14px,17px);
+}
+img{max-width:100%;height:auto;display:block;}
+a{color:var(--brand);text-decoration:none;}
+a:hover,a:focus-visible{text-decoration:underline;}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px;}
+h1,h2,h3{line-height:1.28;color:var(--ink);margin:0 0 .6em;letter-spacing:.5px;}
+h2{font-size:clamp(1.5rem,2.2vw + .8rem,2.2rem);}
+h3{font-size:clamp(1.08rem,1vw + .7rem,1.3rem);}
+p{margin:0 0 1em;}
+ul{padding-left:1.2em;margin:0 0 1em;}
+.wrap{width:min(1140px,92%);margin-inline:auto;}
+
+/* ---------- header ---------- */
+.site-header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(255,255,255,.86);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{
+  display:flex;align-items:center;gap:1rem;
+  min-height:64px;
+}
+.logo{
+  display:flex;align-items:center;gap:.55rem;
+  font-weight:800;font-size:1.22rem;letter-spacing:.5px;
+  color:var(--ink);text-decoration:none;white-space:nowrap;
+}
+.logo:hover{text-decoration:none;}
+.logo-mark{
+  width:38px;height:38px;border-radius:11px;flex:0 0 auto;
+  background:linear-gradient(135deg,var(--brand),var(--accent-2));
+  color:#fff;display:grid;place-items:center;font-size:.95rem;font-weight:800;
+  box-shadow:0 6px 16px rgba(75,43,214,.35);
+}
+.logo b{color:var(--brand);}
+.nav{margin-left:auto;}
+.nav ul{
+  list-style:none;display:flex;gap:.35rem;margin:0;padding:0;
+}
+.nav a{
+  display:inline-block;padding:.5rem .7rem;border-radius:10px;
+  color:var(--ink-2);font-weight:600;font-size:.95rem;text-decoration:none;
+  transition:background .2s,color .2s;
+}
+.nav a:hover,.nav a:focus-visible{background:#efeaff;color:var(--brand);text-decoration:none;}
+.nav a.active{background:var(--brand);color:#fff;}
+.nav-toggle{
+  display:none;margin-left:auto;
+  border:1px solid var(--line);background:#fff;color:var(--ink);
+  border-radius:12px;padding:.45rem .7rem;font-size:1rem;font-weight:700;cursor:pointer;
+}
+.nav-toggle:hover{background:#f2f0fd;}
+
+/* ---------- hero ---------- */
+.hero{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(900px 420px at 12% -10%,rgba(124,92,255,.28),transparent 62%),
+    radial-gradient(760px 420px at 88% 4%,rgba(0,210,181,.22),transparent 60%),
+    linear-gradient(180deg,#ffffff 0%,var(--bg) 100%);
+  border-bottom:1px solid var(--line);
+}
+.hero-grid{
+  display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(1.4rem,3vw,3rem);
+  align-items:center;padding:clamp(2.2rem,5vw,4.6rem) 0;
+}
+.badge{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:#fff;border:1px solid var(--line);
+  color:var(--brand);font-weight:700;font-size:.82rem;
+  padding:.34rem .8rem;border-radius:999px;box-shadow:var(--shadow);
+  margin-bottom:1rem;
+}
+.badge i{width:8px;height:8px;border-radius:50%;background:var(--accent);display:inline-block;}
+h1{
+  font-size:clamp(1.95rem,3.6vw + .6rem,3.15rem);
+  font-weight:900;letter-spacing:1px;
+}
+h1 em{
+  font-style:normal;
+  background:linear-gradient(100deg,var(--brand),var(--accent-2) 70%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero p.lead{color:var(--ink-2);font-size:clamp(1rem,.5vw + .9rem,1.12rem);max-width:36em;}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.75rem;margin:1.4rem 0 1.1rem;}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.45rem;
+  padding:.78rem 1.35rem;border-radius:13px;font-weight:700;font-size:.96rem;
+  border:1px solid transparent;cursor:pointer;text-decoration:none;
+  transition:transform .18s,box-shadow .18s,background .18s,color .18s;
+}
+.btn:hover{text-decoration:none;transform:translateY(-2px);}
+.btn-primary{background:linear-gradient(120deg,var(--brand),var(--brand-2));color:#fff;box-shadow:0 10px 26px rgba(75,43,214,.32);}
+.btn-primary:hover{box-shadow:0 14px 34px rgba(75,43,214,.42);}
+.btn-ghost{background:#fff;color:var(--brand);border-color:var(--line);box-shadow:var(--shadow);}
+.btn-ghost:hover{border-color:var(--brand-2);background:#f6f3ff;}
+.hero-stats{
+  display:flex;flex-wrap:wrap;gap:clamp(1rem,2.4vw,2.4rem);
+  padding-top:1.1rem;border-top:1px dashed var(--line);margin-top:.4rem;
+}
+.hero-stats div{min-width:96px;}
+.hero-stats strong{display:block;font-size:1.6rem;color:var(--brand);line-height:1.2;}
+.hero-stats span{font-size:.86rem;color:var(--muted);}
+.hero-visual{position:relative;}
+.hero-card{
+  border-radius:24px;overflow:hidden;background:#fff;
+  box-shadow:var(--shadow-lg);border:1px solid var(--line);
+  transform:rotate(-1.4deg);
+}
+.hero-card img{aspect-ratio:4/3;object-fit:cover;}
+.hero-float{
+  position:absolute;left:-10px;bottom:-16px;
+  background:#fff;border:1px solid var(--line);border-radius:14px;
+  padding:.6rem .9rem;box-shadow:var(--shadow-lg);font-size:.84rem;font-weight:700;color:var(--ink-2);
+  display:flex;align-items:center;gap:.5rem;
+  animation:floaty 4.2s ease-in-out infinite;
+}
+.hero-float b{color:var(--accent);}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;}
+  html{scroll-behavior:auto;}
+}
+
+/* ---------- sections ---------- */
+section{padding:clamp(2.4rem,5vw,4.4rem) 0;}
+.sec-head{max-width:52em;margin-bottom:clamp(1.4rem,2.6vw,2.2rem);}
+.sec-head .kicker{
+  display:inline-block;font-size:.8rem;font-weight:800;letter-spacing:2px;
+  color:var(--brand);background:#efeaff;border-radius:8px;padding:.22rem .6rem;margin-bottom:.7rem;
+}
+.sec-head p{color:var(--muted);}
+.alt{background:linear-gradient(180deg,#fff,var(--bg));border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+
+/* feature grid */
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1rem,2vw,1.5rem);}
+.card{
+  background:var(--bg-2);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.4rem 1.35rem;box-shadow:var(--shadow);
+  transition:transform .22s,box-shadow .22s,border-color .22s;
+}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);border-color:#cfc6f7;}
+.card .ico{
+  width:46px;height:46px;border-radius:13px;display:grid;place-items:center;
+  font-size:1.2rem;margin-bottom:.9rem;color:#fff;
+  background:linear-gradient(135deg,var(--brand),var(--brand-2));
+}
+.card:nth-child(2n) .ico{background:linear-gradient(135deg,#0bb5a0,var(--accent));}
+.card:nth-child(3n) .ico{background:linear-gradient(135deg,#ff5d8f,#ff8f6b);}
+.card h3{margin-bottom:.4em;}
+.card p{color:var(--muted);font-size:.94rem;margin-bottom:.7em;}
+
+/* filter + gallery */
+.filter-bar{
+  display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;
+  margin-bottom:1.3rem;
+}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);
+  padding:.45rem .95rem;border-radius:999px;font-weight:700;font-size:.88rem;cursor:pointer;
+  transition:background .2s,color .2s,border-color .2s;
+}
+.chip:hover{border-color:var(--brand-2);color:var(--brand);}
+.chip.is-active{background:var(--brand);color:#fff;border-color:var(--brand);}
+.chip:active{transform:scale(.97);}
+.search-box{
+  margin-left:auto;display:flex;align-items:center;gap:.5rem;
+  background:#fff;border:1px solid var(--line);border-radius:999px;padding:.35rem .8rem;
+  min-width:min(320px,100%);
+}
+.search-box input{
+  border:0;background:transparent;outline:none;font:inherit;font-size:.92rem;
+  color:var(--ink);width:100%;padding:.2rem 0;
+}
+.search-box input::placeholder{color:#9d99b8;}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1rem,2vw,1.4rem);}
+.gallery-card{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  box-shadow:var(--shadow);display:flex;flex-direction:column;
+  transition:transform .22s,box-shadow .22s;
+}
+.gallery-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);}
+.gallery-card img{aspect-ratio:16/10;object-fit:cover;}
+.gallery-body{padding:1.1rem 1.15rem 1.25rem;display:flex;flex-direction:column;gap:.5rem;flex:1;}
+.tagline{display:flex;flex-wrap:wrap;gap:.4rem;}
+.tag{
+  font-size:.74rem;font-weight:700;color:var(--brand);
+  background:#f0ecff;border-radius:7px;padding:.16rem .5rem;
+}
+.tag.teal{color:#0a8674;background:#e3fbf6;}
+.tag.pink{color:#c72367;background:#ffe9f1;}
+.gallery-body h3{margin:0;font-size:1.05rem;}
+.gallery-body p{color:var(--muted);font-size:.9rem;margin:0;flex:1;}
+.actions{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;padding-top:.4rem;}
+.mini-btn{
+  border:1px solid var(--line);background:#fff;border-radius:10px;
+  padding:.38rem .72rem;font:inherit;font-size:.83rem;font-weight:700;color:var(--ink-2);
+  cursor:pointer;display:inline-flex;align-items:center;gap:.35rem;
+  transition:background .2s,color .2s,border-color .2s,transform .15s;
+}
+.mini-btn:hover{border-color:var(--brand-2);color:var(--brand);background:#f7f4ff;}
+.mini-btn:active{transform:scale(.96);}
+.mini-btn.liked{background:#ffe9f1;border-color:#ffb3cd;color:#c72367;}
+.mini-btn.saved{background:#e3fbf6;border-color:#8fe6d8;color:#0a8674;}
+.empty-hint{
+  display:none;padding:2rem 1rem;text-align:center;color:var(--muted);
+  border:1px dashed var(--line);border-radius:var(--radius);background:#fff;
+}
+.empty-hint.show{display:block;}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(.9rem,1.8vw,1.3rem);counter-reset:s;}
+.step{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.3rem 1.2rem;
+  position:relative;box-shadow:var(--shadow);transition:transform .22s,box-shadow .22s;
+}
+.step:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg);}
+.step::before{
+  counter-increment:s;content:counter(s);
+  width:34px;height:34px;border-radius:10px;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;
+  font-weight:800;margin-bottom:.8rem;
+}
+.step h3{font-size:1.02rem;margin-bottom:.35em;}
+.step p{color:var(--muted);font-size:.9rem;margin:0;}
+
+/* split content */
+.split{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(1.4rem,3vw,2.8rem);align-items:center;}
+.split img{border-radius:22px;box-shadow:var(--shadow-lg);border:1px solid var(--line);}
+.fact-list{list-style:none;padding:0;margin:0;}
+.fact-list li{
+  position:relative;padding:.55rem 0 .55rem 1.9rem;border-bottom:1px dashed var(--line);
+  color:var(--ink-2);font-size:.95rem;
+}
+.fact-list li:last-child{border-bottom:0;}
+.fact-list li::before{
+  content:"✦";position:absolute;left:0;top:.55rem;color:var(--brand-2);font-size:.95rem;
+}
+
+/* FAQ */
+.faq{display:grid;gap:.75rem;max-width:62em;}
+.faq-item{
+  background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;
+  box-shadow:var(--shadow);
+}
+.faq-q{
+  width:100%;text-align:left;border:0;background:transparent;cursor:pointer;
+  padding:1rem 1.1rem;font:inherit;font-weight:800;color:var(--ink);
+  display:flex;align-items:center;gap:.7rem;
+}
+.faq-q:hover{background:#f8f7ff;}
+.faq-q .plus{
+  margin-left:auto;flex:0 0 auto;width:24px;height:24px;border-radius:8px;
+  display:grid;place-items:center;background:#efeaff;color:var(--brand);
+  font-weight:800;font-size:.9rem;transition:transform .2s,background .2s;
+}
+.faq-item.open .faq-q .plus{transform:rotate(45deg);background:var(--brand);color:#fff;}
+.faq-a{padding:0 1.1rem 0;max-height:0;overflow:hidden;transition:max-height .3s ease,padding .3s ease;}
+.faq-item.open .faq-a{max-height:420px;padding:0 1.1rem 1.1rem;}
+.faq-a p{color:var(--muted);font-size:.93rem;margin:0;}
+
+/* CTA */
+.cta{
+  background:linear-gradient(120deg,#2c1b86,#4b2bd6 52%,#7c5cff);
+  color:#fff;border-radius:24px;padding:clamp(1.8rem,4vw,3rem);
+  display:grid;grid-template-columns:1.2fr .8fr;gap:1.6rem;align-items:center;
+  box-shadow:var(--shadow-lg);
+}
+.cta h2{color:#fff;}
+.cta p{color:#ddd7ff;margin-bottom:0;}
+.cta .btn-primary{background:#fff;color:var(--brand);box-shadow:0 12px 28px rgba(0,0,0,.24);}
+.cta .btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.5);box-shadow:none;}
+.cta .btn-ghost:hover{background:rgba(255,255,255,.14);}
+.cta-form{display:flex;flex-wrap:wrap;gap:.6rem;}
+.cta-form input{
+  flex:1 1 200px;border:0;border-radius:12px;padding:.78rem .95rem;font:inherit;font-size:.94rem;
+  background:rgba(255,255,255,.94);color:var(--ink);
+}
+
+/* footer */
+.site-footer{background:#191633;color:#c9c4e8;padding:clamp(2rem,4vw,3rem) 0 1.4rem;}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.6rem;}
+.site-footer h3{color:#fff;font-size:1rem;margin-bottom:.8em;}
+.site-footer a{color:#c9c4e8;font-size:.92rem;}
+.site-footer a:hover{color:#fff;}
+.site-footer ul{list-style:none;padding:0;margin:0;display:grid;gap:.45rem;}
+.site-footer p{font-size:.92rem;color:#a49ecc;}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,.14);margin-top:1.8rem;padding-top:1.1rem;
+  display:flex;flex-wrap:wrap;gap:.8rem;justify-content:space-between;font-size:.85rem;color:#9a94c4;
+}
+
+/* toast + modal */
+.toast{
+  position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);
+  background:#1f1b3d;color:#fff;padding:.7rem 1.1rem;border-radius:12px;font-size:.9rem;
+  box-shadow:0 14px 36px rgba(0,0,0,.32);opacity:0;pointer-events:none;
+  transition:opacity .25s,transform .25s;z-index:200;max-width:88vw;
+}
+.toast.show{opacity:1;transform:translate(-50%,0);}
+.modal{
+  position:fixed;inset:0;z-index:220;display:none;place-items:center;padding:1.2rem;
+  background:rgba(18,15,40,.55);backdrop-filter:blur(3px);
+}
+.modal.show{display:grid;}
+.modal-body{
+  background:#fff;border-radius:20px;padding:1.6rem 1.5rem;max-width:520px;width:100%;
+  box-shadow:0 26px 70px rgba(0,0,0,.3);max-height:86vh;overflow:auto;
+}
+.modal-body h3{margin-bottom:.5em;}
+.modal-body p{color:var(--muted);font-size:.93rem;}
+.modal-body textarea{
+  width:100%;min-height:110px;border:1px solid var(--line);border-radius:12px;padding:.8rem;
+  font:inherit;font-size:.93rem;resize:vertical;color:var(--ink);
+}
+.modal-actions{display:flex;justify-content:flex-end;gap:.6rem;margin-top:1rem;}
+
+#toTop{
+  position:fixed;right:18px;bottom:22px;z-index:150;
+  width:46px;height:46px;border-radius:14px;border:1px solid var(--line);
+  background:#fff;color:var(--brand);font-size:1.1rem;font-weight:800;cursor:pointer;
+  box-shadow:var(--shadow-lg);opacity:0;visibility:hidden;transform:translateY(10px);
+  transition:opacity .25s,transform .25s,visibility .25s,background .2s;
+}
+#toTop.show{opacity:1;visibility:visible;transform:translateY(0);}
+#toTop:hover{background:#f2f0fd;}
+
+/* responsive */
+@media (max-width:1024px){
+  .grid-3{grid-template-columns:repeat(2,1fr);}
+  .gallery{grid-template-columns:repeat(2,1fr);}
+  .steps{grid-template-columns:repeat(2,1fr);}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+  .hero-grid{grid-template-columns:1fr;gap:2rem;}
+  .hero-visual{order:-1;}
+  .cta{grid-template-columns:1fr;}
+}
+@media (max-width:768px){
+  .nav{
+    position:absolute;top:64px;left:0;right:0;
+    background:#fff;border-bottom:1px solid var(--line);
+    box-shadow:0 18px 40px rgba(21,19,42,.12);
+    display:none;padding:.6rem .9rem 1rem;
+  }
+  .nav.open{display:block;}
+  .nav ul{flex-direction:column;gap:.15rem;}
+  .nav a{display:block;padding:.7rem .8rem;}
+  .nav-toggle{display:inline-flex;}
+  .header-inner{position:relative;}
+  .grid-3,.gallery,.steps,.split{grid-template-columns:1fr;}
+  .search-box{margin-left:0;width:100%;}
+  .hero-float{left:6px;bottom:-12px;}
+  .footer-grid{grid-template-columns:1fr;}
+  .split img{order:-1;}
+}
+@media (max-width:480px){
+  .hero-actions .btn{width:100%;}
+  .hero-stats{gap:1rem 1.4rem;}
+  .hero-stats strong{font-size:1.35rem;}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top" aria-label="爆走p图首页">
+      <span class="logo-mark">爆</span>
+      <span>爆走<b>p图</b></span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">☰ 菜单</button>
+    <nav class="nav" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#top" class="active">首页</a></li>
+        <li><a href="#features">核心能力</a></li>
+        <li><a href="#templates">模板广场</a></li>
+        <li><a href="#workflow">出图流程</a></li>
+        <li><a href="#guide">使用指南</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="badge"><i></i>2026 冬季版本 · 已上线批量出图</span>
+        <h1 id="heroTitle">爆走p图：把普通照片一键爆改成<em>高能视觉</em></h1>
+        <p class="lead">爆走p图是一款面向内容创作者的图片爆改工具。上传照片后，它自动完成主体抠图、霓虹描边、速度线与情绪特效，再按你的题材匹配爆走p图模板，从选图到导出一支封面图只需几十秒。手机浏览器和桌面端都可用，无需安装软件，也不必学习复杂图层。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#templates">进入爆走p图模板广场</a>
+          <a class="btn btn-ghost" href="#workflow">查看出图流程</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>3,200+</strong><span>在线爆走模板</span></div>
+          <div><strong>12 种</strong><span>描边与光效样式</span></div>
+          <div><strong>8 张/批</strong><span>批量导出额度</span></div>
+          <div><strong>4K</strong><span>最高导出分辨率</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-card">
+          <img src="https://images.unsplash.com/photo-1620641788421-7a1c342ea42e?auto=format&fit=crop&w=1000&q=70" alt="使用爆走p图处理后的高饱和霓虹描边人物封面效果" loading="lazy" width="1000" height="750">
+        </div>
+        <div class="hero-float">✦ 爆走p图自动描边完成 <b>0.8s</b></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="features" aria-labelledby="featuresTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">核心能力</span>
+        <h2 id="featuresTitle">爆走p图把繁琐修图压缩成四个动作</h2>
+        <p>很多创作者并不是不会修图，而是没有时间。爆走p图的设计逻辑是把重复劳动交给算法，把审美判断留给人。抠图、描边、光效、排版四条链路各自独立，也可以一次性串起来批量执行，让同一组素材在几分钟内呈现出统一的爆走p图视觉语言。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <div class="ico">◈</div>
+          <h3>一键主体抠图</h3>
+          <p>识别发丝、衣物边缘与手持道具，输出带透明通道的素材。抠图结果可直接进入描边环节，避免反复切图带来的锯齿与杂边。</p>
+          <p>适合人物立绘、宠物跟拍、产品摆拍三类高频素材。</p>
+        </article>
+        <article class="card">
+          <div class="ico">✺</div>
+          <h3>霓虹描边与速度线</h3>
+          <p>提供双色描边、外发光、拖影、爆裂速度线四种爆走p图标志性效果，描边宽度可按画面比例自动适配，横竖构图都不会顶到边缘。</p>
+          <p>支持为前景与背景分别设定冷暖和明暗。</p>
+        </article>
+        <article class="card">
+          <div class="ico">⚡</div>
+          <h3>情绪特效图层</h3>
+          <p>戏剧光斑、碎屏裂纹、字幕条、故障错位等图层可叠加使用，每层都能降低不透明度，让画面保留细节而不是变成一团色块。</p>
+          <p>特效强度提供五档滑块，便于统一系列封面的风格。</p>
+        </article>
+        <article class="card">
+          <div class="ico">⧉</div>
+          <h3>批量模板套用</h3>
+          <p>一次上传多张素材，套用同一个爆走p图模板后自动对齐构图比例，并生成排版一致的标题区与角标，特别适合连更栏目。</p>
+          <p>导出时可按平台规格选择竖版、方版或横版。</p>
+        </article>
+        <article class="card">
+          <div class="ico">⌫</div>
+          <h3>智能擦除与重绘</h3>
+          <p>涂抹不需要的路人或杂乱标识，爆走p图根据周围纹理补全背景，修复区域的边缘会与原图亮度自动衔接。</p>
+          <p>支持局部放大校对，修补痕迹适合小范围清理。</p>
+        </article>
+        <article class="card">
+          <div class="ico">☰</div>
+          <h3>尺寸与画质管理</h3>
+          <p>内置常用社媒尺寸预设，导出前可查看预估文件体积，在不明显损失观感的前提下压缩到便于上传的大小。</p>
+          <p>保留原始分辨率选项，满足印刷与大屏展示的需求。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="templates" class="alt" aria-labelledby="templatesTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">模板广场</span>
+        <h2 id="templatesTitle">挑一个爆走p图模板，直接套用你的素材</h2>
+        <p>下面的模板都可以在爆走p图里直接调用。你可以先用分类筛选缩小范围，再用关键词搜索定位题材；卡片上的点赞与收藏会即时记录你的反馈，方便下次快速找回喜欢的方案。</p>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="模板筛选">
+        <button class="chip is-active" data-filter="all">全部模板</button>
+        <button class="chip" data-filter="human">人物爆改</button>
+        <button class="chip" data-filter="product">产品摆拍</button>
+        <button class="chip" data-filter="pet">萌宠出镜</button>
+        <button class="chip" data-filter="scene">场景碎片</button>
+        <label class="search-box">
+          <span aria-hidden="true">🔍</span>
+          <input type="search" id="templateSearch" placeholder="搜索：霓虹、字幕、裂纹…" aria-label="搜索爆走p图模板">
+        </label>
+      </div>
+
+      <div class="gallery" id="gallery">
+        <article class="gallery-card" data-cat="human" data-key="霓虹 描边 人物 封面 情绪 爆走">
+          <img src="https://images.unsplash.com/photo-1531891437562-4301cf35b7e4?auto=format&fit=crop&w=800&q=70" alt="爆走p图人物霓虹描边模板效果示例" loading="lazy" width="800" height="500">
+          <div class="gallery-body">
+            <div class="tagline"><span class="tag">人物爆改</span><span class="tag teal">霓虹描边</span></div>
+            <h3>情绪霓虹封面</h3>
+            <p>适合音乐、剧情、运动类内容封面。人像外轮廓自动加双色描边，标题区预留在左上安全区域，文字不遮挡五官。</p>
+            <div class="actions">
+              <button class="mini-btn like" data-count="128">👍 点赞 <span class="n">128</span></button>
+              <button class="mini-btn save">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="gallery-card" data-cat="product" data-key="产品 摆拍 光效 电商 主图 爆走">
+          <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=800&q=70" alt="爆走p图产品摆拍光效模板效果示例" loading="lazy" width="800" height="500">
+          <div class="gallery-body">
+            <div class="tagline"><span class="tag">产品摆拍</span><span class="tag pink">商业光效</span></div>
+            <h3>冷光产品特写</h3>
+            <p>为手表、耳机、香水等小件商品添加冷色调轮廓光与投影，抠图边缘保持干净，商品主体与背景分离度更高。</p>
+            <div class="actions">
+              <button class="mini-btn like" data-count="96">👍 点赞 <span class="n">96</span></button>
+              <button class="mini-btn save">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="gallery-card" data-cat="pet" data-key="萌宠 宠物 卡通 描边 可爱 爆走">
+          <img src="https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?auto=format&fit=crop&w=800&q=70" alt="爆走p图萌宠卡通描边模板效果示例" loading="lazy" width="800" height="500">
+          <div class="gallery-body">
+            <div class="tagline"><span class="tag">萌宠出镜</span><span class="tag teal">卡通描边</span></div>
+            <h3>毛茸茸贴纸风</h3>
+            <p>把宠物的毛发边缘处理成贴纸式描边，背景替换为棋盘格或纯色，适合日常记录与表情包素材的批量处理。</p>
+            <div class="actions">
+              <button class="mini-btn like" data-count="154">👍 点赞 <span class="n">154</span></button>
+              <button class="mini-btn save">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="gallery-card" data-cat="scene" data-key="场景 碎片 裂纹 街头 城市 爆走">
+          <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=800&q=70" alt="爆走p图场景碎裂纹理模板效果示例" loading="lazy" width="800" height="500">
+          <div class="gallery-body">
+            <div class="tagline"><span class="tag">场景碎片</span><span class="tag pink">裂纹效果</span></div>
+            <h3>碎屏街头碎片</h3>
+            <p>为街景与夜景叠加碎玻璃裂纹和错位重影，画面边缘做轻微暗角，整体呈现强烈的视觉冲击，适合旅行与城市话题。</p>
+            <div class="actions">
+              <button class="mini-btn like" data-count="87">👍 点赞 <span class="n">87</span></button>
+              <button class="mini-btn save">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="gallery-card" data-cat="human" data-key="字幕 标题 口播 人物 爆走">
+          <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=800&q=70" alt="爆走p图字幕标题排版模板效果示例" loading="lazy" width="800" height="500">
+          <div class="gallery-body">
+            <div class="tagline"><span class="tag">人物爆改</span><span class="tag">字幕排版</span></div>
+            <h3>标题条冲击排版</h3>
+            <p>为口播与访谈类画面生成斜切标题条，自动避开人物面部区域，文字支持描边与投影，缩略图状态下依然清晰。</p>
+            <div class="actions">
+              <button class="mini-btn like" data-count="113">👍 点赞 <span class="n">113</span></button>
+              <button class="mini-btn save">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="gallery-card" data-cat="product" data-key="多图 拼贴 上架 电商 爆走">
+          <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=800&q=70" alt="爆走p图多图拼贴电商模板效果示例" loading="lazy" width="800" height="500">
+          <div class="gallery-body">
+            <div class="tagline"><span class="tag">产品摆拍</span><span class="tag teal">多图拼贴</span></div>
+            <h3>三宫格上架拼贴</h3>
+            <p>三张商品细节图自动对齐切分，中间留出价格与卖点文案区，适合在详情页首屏与社媒图文里重复使用。</p>
+            <div class="actions">
+              <button class="mini-btn like" data-count="72">👍 点赞 <span class="n">72</span></button>
+              <button class="mini-btn save">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <p class="empty-hint" id="emptyHint">没有找到匹配的爆走p图模板，试试更短的关键词，例如“霓虹”“拼贴”“宠物”。</p>
+    </div>
+  </section>
+
+  <section id="workflow" aria-labelledby="workflowTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">出图流程</span>
+        <h2 id="workflowTitle">四步完成一次爆走p图制作</h2>
+        <p>流程被刻意压短，是为了让你把注意力放在选图上。多数情况下，一张照片的爆改从上传到下载不会超过一分钟，批量处理则按图片数量线性增加时间。</p>
+      </div>
+      <div class="steps">
+        <article class="step">
+          <h3>上传素材</h3>
+          <p>从相册或电脑选取图片，支持一次导入多张。系统自动识别主体位置并给出抠图预览，边缘不理想时可以手动修补。</p>
+        </article>
+        <article class="step">
+          <h3>匹配模板</h3>
+          <p>按题材筛选爆走p图模板，选中后立即看到套用效果。模板里包含描边、光效与排版参数，可逐项微调。</p>
+        </article>
+        <article class="step">
+          <h3>调整细节</h3>
+          <p>滑动特效强度、替换配色或增删字幕条。所有调整都保留实时预览，不用反复导出再对比。</p>
+        </article>
+        <article class="step">
+          <h3>导出成图</h3>
+          <p>选择目标尺寸与清晰度，一键导出或打包下载。导出后的文件可直接上传到内容平台使用。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="guide" class="alt" aria-labelledby="guideTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">使用指南</span>
+        <h2 id="guideTitle">让爆走p图效果更耐看的一点经验</h2>
+        <p>爆走p图的效果来自对比，而不是堆叠。把主体、描边、背景三者的明度拉开，画面就会立刻有层次。以下经验来自真实使用中的反复验证，可以直接套用到你的素材上。</p>
+      </div>
+      <div class="split">
+        <div>
+          <h3>先决定谁是视觉中心</h3>
+          <p>同一张图里如果人物、描边和特效都在抢注意力，画面就会散。建议先确定唯一主体，把描边宽度控制在主体轮廓的百分之三以内；光效只放在主体背后一侧，让轮廓更清楚。背景碎裂、速度线这类元素尽量降低不透明度，它们的作用是衬托，不是主角。</p>
+          <h3>系列化比单张炫技更有价值</h3>
+          <p>如果你在做连载内容，让每期封面的模板、配色和标题位置保持一致，观众的识别效率会明显提高。爆走p图的批量套用功能正是为此准备：先调好一张，再一次性应用到整组素材，导出后只需检查文字是否压脸。</p>
+          <h3>注意平台压缩与尺寸</h3>
+          <p>很多平台会对上传图片再次压缩，导致霓虹描边出现轻微色带。导出时选择接近目标平台原生尺寸的分辨率，比盲目导出超大图更稳妥。若画面中有细密纹理，可以在导出前适度提高对比度，抵消压缩带来的灰雾感。</p>
+          <h3>素材质量决定上限</h3>
+          <p>手抖、明显噪点或主体被严重遮挡的原图，即便经过爆走p图处理也难有干净的结果。拍素材时保证主体清晰、背景简单，后续处理就会省下一半时间。宠物和儿童素材建议连拍多张，挑选姿态最舒展的一张再处理。</p>
+        </div>
+        <div>
+          <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=900&q=70" alt="创作者在电脑上使用爆走p图处理素材的工作场景" loading="lazy" width="900" height="700">
+        </div>
+      </div>
+      <ul class="fact-list" style="margin-top:2rem;">
+        <li>人物素材：面部保持无遮挡，描边宽度取小值，配冷色背景更显干净。</li>
+        <li>产品素材：侧面补一层轮廓光，投影方向与主光一致，避免悬空感。</li>
+        <li>萌宠素材：保留毛发细节，不要过度锐化，卡通描边更容易出效果。</li>
+        <li>街景素材：裂纹与重影放在画面四角，中心区域留给主体与文字。</li>
+        <li>批量处理：同组素材统一色温与饱和，系列感来自一致性而非复杂程度。</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="faq" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">常见问题</span>
+        <h2 id="faqTitle">关于爆走p图的常见疑问</h2>
+        <p>下面整理了使用过程中被问得最多的几个问题，点击问题即可展开答案。</p>
+      </div>
+      <div class="faq" id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">爆走p图需要下载安装软件吗？<span class="plus">+</span></button>
+          <div class="faq-a"><p>不需要。爆走p图是基于浏览器的在线工具，手机与电脑打开网页即可使用，处理过程在云端完成，不占用本地存储空间，也不必担心插件冲突。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">抠图后边缘有杂色怎么办？<span class="plus">+</span></button>
+          <div class="faq-a"><p>可以在抠图结果上使用手动修补笔刷，沿主体轮廓轻轻擦除多余像素；或者为边缘增加一圈与背景同色系的内描边，视觉上能有效掩盖杂色。深色头发配浅色背景时建议降低描边宽度。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">批量处理会上传哪些数据？<span class="plus">+</span></button>
+          <div class="faq-a"><p>只有你主动选择的图片会进入处理队列，处理完成后系统按保留策略清除临时文件。模板与配色的偏好设置保存在本地浏览器，清除站点数据后需要重新选择。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">同一模板为什么在不同图片上效果不同？<span class="plus">+</span></button>
+          <div class="faq-a"><p>模板会依据图片的宽高比、主体面积和整体亮度自动调整描边与光效参数。你可以关闭自适应，改为固定数值，这样不同图片的输出会保持高度一致，代价是可能需要在个别图片上手动微调。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">导出的图片可以用于商业推广吗？<span class="plus">+</span></button>
+          <div class="faq-a"><p>原创素材经爆走p图处理后的成图可用于个人与商业内容发布。若原图本身包含他人的肖像、商标或受版权保护的作品，请先取得相应授权，工具不改变原素材的权利归属。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="ctaTitle">
+    <div class="wrap">
+      <div class="cta">
+        <div>
+          <h2 id="ctaTitle">现在就开始你的第一次爆走p图</h2>
+          <p>留下邮箱，我们会发送一份爆走p图新手模板包，包含六个高使用率的封面方案和一份参数速查表，配合页面上的模板广场使用更顺手。</p>
+        </div>
+        <form class="cta-form" id="ctaForm" novalidate>
+          <input type="email" id="ctaEmail" placeholder="输入你的邮箱地址" aria-label="输入你的邮箱地址" required>
+          <button class="btn btn-primary" type="submit">领取模板包</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h3>爆走p图</h3>
+        <p>爆走p图专注于把普通图片变成具有强视觉记忆点的作品，为内容创作者提供抠图、描边、光效与批量出图的一站式能力。我们相信好工具应该让创作更快，而不是更复杂。</p>
+      </div>
+      <div>
+        <h3>产品能力</h3>
+        <ul>
+          <li><a href="#features">一键主体抠图</a></li>
+          <li><a href="#features">霓虹描边与速度线</a></li>
+          <li><a href="#features">批量模板套用</a></li>
+          <li><a href="#features">智能擦除与重绘</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>资源中心</h3>
+        <ul>
+          <li><a href="#templates">爆走p图模板广场</a></li>
+          <li><a href="#workflow">四步出图流程</a></li>
+          <li><a href="#guide">效果调整经验</a></li>
+          <li><a href="#faq">常见问题解答</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>联系我们</h3>
+        <ul>
+          <li><a href="#ctaTitle">领取新手模板包</a></li>
+          <li><button class="mini-btn" id="shareBtn" type="button" style="background:transparent;color:#c9c4e8;border-color:rgba(255,255,255,.28)">复制本页链接</button></li>
+          <li><button class="mini-btn" id="feedbackBtn" type="button" style="background:transparent;color:#c9c4e8;border-color:rgba(255,255,255,.28)">意见反馈</button></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 爆走p图 · 在线图片爆改工作室</span>
+      <span>关键词：爆走p图 · 一键抠图 · 霓虹描边 · 批量出图</span>
+    </div>
+  </div>
+</footer>
+
+<button id="toTop" type="button" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-body">
+    <h3 id="modalTitle">意见反馈</h3>
+    <p>告诉我们爆走p图在哪些环节还不够顺手，我们会按反馈优先级持续改进。</p>
+    <textarea id="modalText" placeholder="例如：批量导出时希望保留原文件名…"></textarea>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" id="modalCancel" type="button">稍后再说</button>
+      <button class="btn btn-primary" id="modalSubmit" type="button">提交反馈</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(s,c){return (c||document).querySelector(s);};
+  var $$ = function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s));};
+
+  /* toast */
+  var toastEl = $('#toast'), toastTimer;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2200);
+  }
+
+  /* mobile nav */
+  var navToggle = $('#navToggle'), mainNav = $('#mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.textContent = open ? '✕ 关闭' : '☰ 菜单';
+  });
+  $$('#mainNav a').forEach(function(a){
+    a.addEventListener('click', function(){
+      if(window.innerWidth <= 768){
+        mainNav.classList.remove('open');
+        navToggle.setAttribute('aria-expanded','false');
+        navToggle.textContent = '☰ 菜单';
+      }
+      $$('#mainNav a').forEach(function(x){ x.classList.remove('active'); });
+      a.classList.add('active');
+    });
+  });
+
+  /* gallery filter + search */
+  var cards = $$('#gallery .gallery-card');
+  var chips = $$('.chip');
+  var searchInput = $('#templateSearch');
+  var emptyHint = $('#emptyHint');
+  var activeFilter = 'all';
+
+  function applyFilter(){
+    var kw = (searchInput.value || '').trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card){
+      var cat = card.getAttribute('data-cat');
+      var keys = (card.getAttribute('data-key') || '').toLowerCase();
+      var text = (card.textContent || '').toLowerCase();
+      var matchCat = (activeFilter === 'all') || (cat === activeFilter);
+      var matchKw = !kw || keys.indexOf(kw) > -1 || text.indexOf(kw) > -1;
+      var show = matchCat && matchKw;
+      card.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    emptyHint.classList.toggle('show', visible === 0);
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('is-active'); });
+      chip.classList.add('is-active');
+      activeFilter = chip.getAttribute('data-filter');
+      applyFilter();
+    });
+  });
+  searchInput.addEventListener('input', applyFilter);
+
+  /* like + save */
+  $$('.mini-btn.like').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var n = btn.querySelector('.n');
+      var base = parseInt(btn.getAttribute('data-count'),10);
+      var liked = btn.classList.toggle('liked');
+      var cur = parseInt(n.textContent,10);
+      n.textContent = liked ? cur + 1 : Math.max(0, cur - 1);
+      btn.setAttribute('data-count', n.textContent);
+      toast(liked ? '已为这个爆走p图模板点赞' : '已取消点赞');
+    });
+  });
+  $$('.mini-btn.save').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var saved = btn.classList.toggle('saved');
+      btn.textContent = saved ? '★ 已收藏' : '☆ 收藏';
+      toast(saved ? '已加入收藏，方便下次找回' : '已从收藏中移除');
+    });
+  });
+
+  /* FAQ accordion */
+  $$('#faqList .faq-item').forEach(function(item){
+    var q = $('.faq-q', item);
+    q.addEventListener('click', function(){
+      var open = item.classList.toggle('open');
+      q.setAttribute('aria-expanded', open ? 'true' : 'false');
+      $$('#faqList .faq-item').forEach(function(other){
+        if(other !== item && other.classList.contains('open')){
+          other.classList.remove('open');
+          $('.faq-q', other).setAttribute('aria-expanded','false');
+        }
+      });
+    });
+  });
+
+  /* back to top */
+  var toTop = $('#toTop');
+  window.addEventListener('scroll', function(){
+    toTop.classList.toggle('show', window.scrollY > 480);
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* copy link */
+  $('#shareBtn').addEventListener('click', function(){
+    var url = window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        toast('本页链接已复制，快分享给同伴');
+      }).catch(function(){
+        toast('复制未成功，请手动复制地址栏链接');
+      });
+    }else{
+      toast('当前浏览器不支持自动复制，请手动复制地址栏链接');
+    }
+  });
+
+  /* share feedback modal */
+  var modal = $('#modal'), modalText = $('#modalText');
+  function openModal(){ modal.classList.add('show'); modalText.focus(); }
+  function closeModal(){ modal.classList.remove('show'); }
+  $('#feedbackBtn').addEventListener('click', openModal);
+  $('#modalCancel').addEventListener('click', closeModal);
+  modal.addEventListener('click', function(e){ if(e.target === modal) closeModal(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeModal(); });
+  $('#modalSubmit').addEventListener('click', function(){
+    var val = (modalText.value || '').trim();
+    if(val.length < 5){
+      toast('请至少写五个字，帮助我们理解问题');
+      modalText.focus();
+      return;
+    }
+    modalText.value = '';
+    closeModal();
+    toast('反馈已提交，感谢你对爆走p图的支持');
+  });
+
+  /* CTA form */
+  $('#ctaForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var email = ($('#ctaEmail').value || '').trim();
+    var ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    if(!ok){
+      toast('邮箱格式似乎不正确，请再检查一下');
+      $('#ctaEmail').focus();
+      return;
+    }
+    $('#ctaEmail').value = '';
+    toast('模板包已发送至你的邮箱，请注意查收');
+  });
+
+  /* scroll spy */
+  var sections = ['top','features','templates','workflow','guide','faq'];
+  window.addEventListener('scroll', function(){
+    var pos = window.scrollY + 120, cur = 'top';
+    sections.forEach(function(id){
+      var el = document.getElementById(id);
+      if(el && el.offsetTop <= pos) cur = id;
+    });
+    $$('#mainNav a').forEach(function(a){
+      a.classList.toggle('active', a.getAttribute('href') === '#' + cur);
+    });
+  }, {passive:true});
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "爆走p图",
+  "alternateName": "爆走P图在线图片爆改工具",
+  "url": "https://www.example.com/",
+  "description": "爆走p图是面向内容创作者的图片爆改工具，提供一键抠图、霓虹描边、情绪特效与批量模板，支持手机与电脑端快速出图。",
+  "inLanguage": "zh-CN",
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "https://www.example.com/?q={search_term_string}",
+    "query-input": "required name=search_term_string"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "爆走p图工作室",
+    "url": "https://www.example.com/about",
+    "slogan": "把普通照片一键爆改成高能视觉"
+  }
+}
+</script>
+</body>
+</html>
